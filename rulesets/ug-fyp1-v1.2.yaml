@@ -1,0 +1,477 @@
+rule_set_id: "ug-fyp1-v1.2"
+version: "1.2"
+guideline_version: "2.0 (Oct. 2026)"
+supported_contexts:
+  - level: "undergraduate"
+    doc_type: "proposal"
+  - level: "undergraduate"
+    doc_type: "fyp1_document"
+  - level: "undergraduate"
+    doc_type: "final_report"
+
+rules:
+  # =========================================================================
+  # FR-04: Required chapters & sections presence and order (structure)
+  # =========================================================================
+  - rule_id: "DET-STR-01"
+    description: "Proposal must include Introduction / Background section."
+    guideline_clause: "Guideline v2.0 §4.1 (Proposal Outline)"
+    category: "structure"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "critical"
+    applicable_contexts: ["undergraduate:proposal"]
+    parameters:
+      check: "required_sections"
+      sections: ["introduction", "background"]
+
+  - rule_id: "DET-STR-02"
+    description: "Proposal must include Problem Statement, Objectives, Scope, Methodology, Work Plan, and References."
+    guideline_clause: "Guideline v2.0 §4.1 (Proposal Outline)"
+    category: "structure"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "critical"
+    applicable_contexts: ["undergraduate:proposal"]
+    parameters:
+      check: "required_sections"
+      sections: ["problem statement", "objectives", "scope", "methodology", "work plan", "references"]
+
+  - rule_id: "DET-STR-03"
+    description: "FYP I document must contain Chapters 1 to 4 (Introduction, Literature Review, Requirement Specification, Software Design)."
+    guideline_clause: "Guideline v2.0 §4.2 / Document Outline p.1"
+    category: "structure"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "critical"
+    applicable_contexts: ["undergraduate:fyp1_document"]
+    parameters:
+      check: "required_chapters"
+      chapters: [1, 2, 3, 4]
+      expected_keywords:
+        1: "introduction"
+        2: "literature"
+        3: "requirement"
+        4: "design"
+
+  - rule_id: "DET-STR-04"
+    description: "Final report must contain Chapters 1 to 5 in sequence (Introduction through Implementation)."
+    guideline_clause: "Guideline v2.0 §4.3 / Document Outline p.1"
+    category: "structure"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "critical"
+    applicable_contexts: ["undergraduate:final_report"]
+    parameters:
+      check: "required_chapters"
+      chapters: [1, 2, 3, 4, 5]
+      expected_keywords:
+        1: "introduction"
+        2: "literature"
+        3: "requirement"
+        4: "design"
+        5: "implementation"
+
+  - rule_id: "DET-STR-05"
+    description: "Chapters must appear in strictly ascending numeric order."
+    guideline_clause: "Guideline v2.0 §4.2 (Chapter Ordering)"
+    category: "structure"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "chapter_order"
+
+  - rule_id: "DET-STR-06"
+    description: "References section must be present in the document."
+    guideline_clause: "Guideline v2.0 §10 (References)"
+    category: "structure"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "critical"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "required_sections"
+      sections: ["references"]
+
+  - rule_id: "DET-STR-07"
+    description: "Chapter 1 must include Background, Problem Statement, and Objectives sections."
+    guideline_clause: "Guideline v2.0 §4.2 (Chapter 1)"
+    category: "structure"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "required_sections"
+      sections: ["background", "problem statement", "objectives"]
+
+  - rule_id: "DET-STR-08"
+    description: "Document must include Appendices section (including Generative-AI Use Disclosure Appendix D)."
+    guideline_clause: "Guideline v2.0 §11 / Document Outline p.10"
+    category: "structure"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "minor"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "require_appendices"
+
+  # =========================================================================
+  # FR-05: Front matter (front_matter)
+  # =========================================================================
+  - rule_id: "DET-FM-01"
+    description: "Title page must be present before Chapter 1."
+    guideline_clause: "Guideline v2.0 §4.2 (Front Matter #1)"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "front_matter_flag"
+      flag: "has_title_page"
+      label: "Title page"
+
+  - rule_id: "DET-FM-02"
+    description: "Declaration page must be present in front matter."
+    guideline_clause: "Guideline v2.0 §4.2 (Front Matter #2)"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "front_matter_flag"
+      flag: "has_declaration"
+      label: "Declaration"
+
+  - rule_id: "DET-FM-03"
+    description: "Approval sheet must be present in front matter."
+    guideline_clause: "Guideline v2.0 §4.2 (Front Matter #3)"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "front_matter_flag"
+      flag: "has_approval_sheet"
+      label: "Approval sheet"
+
+  - rule_id: "DET-FM-04"
+    description: "Abstract must be present and contain 200 to 300 words."
+    guideline_clause: "Guideline v2.0 §4.2 (Front Matter #5 — Abstract)"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "abstract_length"
+      min_words: 200
+      max_words: 300
+
+  - rule_id: "DET-FM-05"
+    description: "Abstract must list Keywords."
+    guideline_clause: "Guideline v2.0 §4.2 (Front Matter #5 — Keywords)"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "minor"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "abstract_keywords"
+
+  - rule_id: "DET-FM-06"
+    description: "Table of Contents must be present in front matter."
+    guideline_clause: "Guideline v2.0 §4.2 (Front Matter #6)"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "front_matter_flag"
+      flag: "has_toc"
+      label: "Table of Contents"
+
+  - rule_id: "DET-FM-07"
+    description: "List of Tables must be present in front matter."
+    guideline_clause: "Guideline v2.0 §4.2 (Front Matter #7)"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "minor"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "front_matter_flag"
+      flag: "has_list_of_tables"
+      label: "List of Tables"
+
+  - rule_id: "DET-FM-08"
+    description: "List of Figures must be present in front matter."
+    guideline_clause: "Guideline v2.0 §4.2 (Front Matter #8)"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "minor"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "front_matter_flag"
+      flag: "has_list_of_figures"
+      label: "List of Figures"
+
+  - rule_id: "DET-FM-09"
+    description: "List of Abbreviations must be present in front matter."
+    guideline_clause: "Guideline v2.0 §4.2 (Front Matter #9)"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "minor"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "front_matter_flag"
+      flag: "has_list_of_abbreviations"
+      label: "List of Abbreviations"
+
+  # =========================================================================
+  # FR-06: Heading numbering, captions, and cross-references (formatting)
+  # =========================================================================
+  - rule_id: "DET-FMT-01"
+    description: "Headings must not go deeper than the third order (e.g. avoid 1.2.3.4)."
+    guideline_clause: "Guideline v2.0 Formatting Standard (Heading Depth)"
+    category: "formatting"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "minor"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "max_heading_depth"
+      max_depth: 3
+
+  - rule_id: "DET-FMT-02"
+    description: "Numbered headings must follow sequential numbering with no gaps."
+    guideline_clause: "Guideline v2.0 Formatting Standard (Heading Numbering)"
+    category: "formatting"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "heading_numbering_sequence"
+
+  - rule_id: "DET-FMT-03"
+    description: "Every table must have a caption placed above it."
+    guideline_clause: "Guideline v2.0 Formatting Standard (Table Captions)"
+    category: "formatting"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "table_captions"
+
+  - rule_id: "DET-FMT-04"
+    description: "Every figure must have a caption placed below it."
+    guideline_clause: "Guideline v2.0 Formatting Standard (Figure Captions)"
+    category: "formatting"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "figure_captions"
+
+  - rule_id: "DET-FMT-05"
+    description: "Every table and figure caption must be referenced in the body text."
+    guideline_clause: "Guideline v2.0 Formatting Standard (Cross-References)"
+    category: "formatting"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "caption_cross_references"
+
+  - rule_id: "DET-FMT-06"
+    description: "Page margins should follow A4 guideline (top/bottom/right 1.00 in, left 1.25 in)."
+    guideline_clause: "Guideline v2.0 Formatting Standard (Margins)"
+    category: "formatting"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "advisory"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "page_margins"
+      expected:
+        top: 1.0
+        bottom: 1.0
+        left: 1.25
+        right: 1.0
+      tolerance: 0.1
+
+  # =========================================================================
+  # FR-07: IEEE numeric citation consistency (citations)
+  # =========================================================================
+  - rule_id: "DET-CIT-01"
+    description: "Every in-text IEEE numeric citation must match an entry in the References list."
+    guideline_clause: "Guideline v2.0 §10 (IEEE Numeric Citations)"
+    category: "citations"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "critical"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "citations_match_references"
+
+  - rule_id: "DET-CIT-02"
+    description: "Every entry in the References list must be cited at least once in the body text."
+    guideline_clause: "Guideline v2.0 §10 (Uncited References)"
+    category: "citations"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "references_are_cited"
+
+  - rule_id: "DET-CIT-03"
+    description: "IEEE numeric citations must be numbered in strict order of first citation."
+    guideline_clause: "Guideline v2.0 §10 (Order of First Citation)"
+    category: "citations"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "citation_first_order"
+
+  - rule_id: "DET-CIT-04"
+    description: "Proposal/report literature review should cite at least 15 credible sources."
+    guideline_clause: "Guideline v2.0 §5.1 (Minimum References)"
+    category: "citations"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "minor"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "min_references"
+      min_count: 15
+
+  # =========================================================================
+  # FR-08: Specific Objectives count, numbering, and action verbs (objectives)
+  # =========================================================================
+  - rule_id: "DET-OBJ-01"
+    description: "Document must contain 4 to 7 Specific Objectives."
+    guideline_clause: "Guideline v2.0 §4.2 (Specific Objectives Count)"
+    category: "objectives"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "so_count"
+      min_count: 4
+      max_count: 7
+
+  - rule_id: "DET-OBJ-02"
+    description: "Specific Objectives must be numbered sequentially (SO1, SO2, ...)."
+    guideline_clause: "Guideline v2.0 §4.2 (Specific Objectives Numbering)"
+    category: "objectives"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "so_numbering"
+
+  - rule_id: "DET-OBJ-03"
+    description: "Each Specific Objective must start with a measurable action verb and avoid disallowed verbs (know, understand, explore)."
+    guideline_clause: "Guideline v2.0 §4.2 (Specific Objectives Action Verbs)"
+    category: "objectives"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      check: "so_action_verbs"
+      approved_verbs:
+        - "analyze"
+        - "analyse"
+        - "build"
+        - "compare"
+        - "construct"
+        - "design"
+        - "develop"
+        - "evaluate"
+        - "implement"
+        - "integrate"
+        - "measure"
+        - "model"
+        - "optimize"
+        - "optimise"
+        - "produce"
+        - "test"
+        - "validate"
+        - "verify"
+      disallowed_verbs:
+        - "know"
+        - "understand"
+        - "explore"
+        - "learn"
+        - "study"
+        - "appreciate"
+
+  # =========================================================================
+  # FR-09 / FR-14: Semantic rules (listed as 'Rules not checked' in Sprint 1)
+  # =========================================================================
+  - rule_id: "SEM-OBJ-01"
+    description: "Each Specific Objective must be measurable and traceable to stated evaluation evidence."
+    guideline_clause: "Guideline v2.0 §4.2 (Specific Objectives Measurability)"
+    category: "semantic"
+    check_type: "semantic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      target_section: "Specific Objectives"
+      top_k_clauses: 5
+
+  - rule_id: "SEM-OBJ-02"
+    description: "Conclusion must address every Specific Objective stated in Chapter 1."
+    guideline_clause: "Guideline v2.0 §4.4 & §11.5 (Objectives & Conclusion)"
+    category: "semantic"
+    check_type: "semantic"
+    finding_kind: "absence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:final_report"]
+    parameters:
+      target_section: "Conclusion"
+      anchor_section: "Specific Objectives"
+      top_k_clauses: 5
+
+  - rule_id: "SEM-PRB-01"
+    description: "Problem statement must state existing condition, affected stakeholders, evidence, and specific gap."
+    guideline_clause: "Guideline v2.0 §4.2 (Problem Statement)"
+    category: "semantic"
+    check_type: "semantic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["undergraduate:proposal", "undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      target_section: "Problem Statement"
+      top_k_clauses: 5
+
+  - rule_id: "SEM-LIT-01"
+    description: "Literature review must be organized thematically rather than source-by-source."
+    guideline_clause: "Guideline v2.0 §5.1 (Thematic Synthesis)"
+    category: "semantic"
+    check_type: "semantic"
+    finding_kind: "evidence"
+    severity: "minor"
+    applicable_contexts: ["undergraduate:fyp1_document", "undergraduate:final_report"]
+    parameters:
+      target_section: "Literature Review"
+      top_k_clauses: 5

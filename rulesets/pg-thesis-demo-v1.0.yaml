@@ -1,0 +1,89 @@
+rule_set_id: "pg-thesis-demo-v1.0"
+version: "1.0"
+guideline_version: "PG Thesis Demo Extensibility Set (SO2 / BR-11)"
+supported_contexts:
+  - level: "postgraduate"
+    doc_type: "thesis"
+
+rules:
+  - rule_id: "PG-STR-01"
+    description: "Postgraduate thesis must contain Chapters 1 to 6 including Discussion and Future Work."
+    guideline_clause: "PG Thesis Example Clause §3.1"
+    category: "structure"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "critical"
+    applicable_contexts: ["postgraduate:thesis"]
+    parameters:
+      check: "required_chapters"
+      chapters: [1, 2, 3, 4, 5, 6]
+      expected_keywords:
+        1: "introduction"
+        2: "literature"
+        3: "methodology"
+        4: "design"
+        5: "results"
+        6: "conclusion"
+
+  - rule_id: "PG-FM-01"
+    description: "Postgraduate thesis abstract must be between 250 and 400 words."
+    guideline_clause: "PG Thesis Example Clause §2.4"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["postgraduate:thesis"]
+    parameters:
+      check: "abstract_length"
+      min_words: 250
+      max_words: 400
+
+  - rule_id: "PG-FM-02"
+    description: "Postgraduate thesis must include a signed Declaration and Approval Sheet."
+    guideline_clause: "PG Thesis Example Clause §2.1"
+    category: "front_matter"
+    check_type: "deterministic"
+    finding_kind: "absence"
+    severity: "critical"
+    applicable_contexts: ["postgraduate:thesis"]
+    parameters:
+      check: "front_matter_flag"
+      flag: "has_declaration"
+      label: "Declaration"
+
+  - rule_id: "PG-CIT-01"
+    description: "Postgraduate thesis should cite at least 30 credible scholarly sources."
+    guideline_clause: "PG Thesis Example Clause §5.2"
+    category: "citations"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["postgraduate:thesis"]
+    parameters:
+      check: "min_references"
+      min_count: 30
+
+  - rule_id: "PG-OBJ-01"
+    description: "Postgraduate thesis must define 4 to 7 sequential Specific Objectives."
+    guideline_clause: "PG Thesis Example Clause §3.3"
+    category: "objectives"
+    check_type: "deterministic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["postgraduate:thesis"]
+    parameters:
+      check: "so_count"
+      min_count: 4
+      max_count: 7
+
+  - rule_id: "PG-SEM-01"
+    description: "Thesis must explicitly state original research contribution relative to prior work."
+    guideline_clause: "PG Thesis Example Clause §3.5"
+    category: "semantic"
+    check_type: "semantic"
+    finding_kind: "evidence"
+    severity: "major"
+    applicable_contexts: ["postgraduate:thesis"]
+    parameters:
+      target_section: "Introduction"
+      top_k_clauses: 5
