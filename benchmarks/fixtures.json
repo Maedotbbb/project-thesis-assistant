@@ -1,0 +1,56 @@
+[
+  {
+    "id": "BM-OBJ-01",
+    "rule_id": "SEM-OBJ-01",
+    "guideline_clause": "Guideline v2.0 §4.2 (Specific Objectives Measurability)",
+    "finding_kind": "evidence",
+    "clause_text": "Each specific objective must be measurable, realistic, and traceable to concrete evaluation evidence.",
+    "document_text": "SO1: Understand how artificial intelligence helps students write better reports.",
+    "expected_label": "VIOLATION"
+  },
+  {
+    "id": "BM-OBJ-02",
+    "rule_id": "SEM-OBJ-01",
+    "guideline_clause": "Guideline v2.0 §4.2 (Specific Objectives Measurability)",
+    "finding_kind": "evidence",
+    "clause_text": "Each specific objective must be measurable, realistic, and traceable to concrete evaluation evidence.",
+    "document_text": "SO2: Implement the deterministic rule engine and verify at least 0.90 precision and 0.90 recall per rule category on the inserted-violation test set.",
+    "expected_label": "NO_VIOLATION"
+  },
+  {
+    "id": "BM-OBJ-03",
+    "rule_id": "SEM-OBJ-01",
+    "guideline_clause": "Guideline v2.0 §4.2 (Specific Objectives Measurability)",
+    "finding_kind": "evidence",
+    "clause_text": "Each specific objective must be measurable, realistic, and traceable to concrete evaluation evidence.",
+    "document_text": "SO3: Improve student satisfaction with the thesis submission experience.",
+    "expected_label": "VIOLATION"
+  },
+  {
+    "id": "BM-OBJ-04",
+    "rule_id": "SEM-OBJ-01",
+    "guideline_clause": "Guideline v2.0 §4.2 (Specific Objectives Measurability)",
+    "finding_kind": "evidence",
+    "clause_text": "Each specific objective must be measurable, realistic, and traceable to concrete evaluation evidence.",
+    "document_text": "SO4: Evaluate system usability with at least 10 representative participants using the System Usability Scale targeting a mean score of at least 68.",
+    "expected_label": "NO_VIOLATION"
+  },
+  {
+    "id": "BM-PRB-01",
+    "rule_id": "SEM-PRB-01",
+    "guideline_clause": "Guideline v2.0 §4.2 (Problem Statement)",
+    "finding_kind": "evidence",
+    "clause_text": "State the existing condition, affected stakeholders, evidence that the problem exists, consequences, shortcomings of current approaches, and the specific gap.",
+    "document_text": "The existing compliance-checking system is manual, therefore a computerized system will be developed.",
+    "expected_label": "VIOLATION"
+  },
+  {
+    "id": "BM-PRB-02",
+    "rule_id": "SEM-PRB-01",
+    "guideline_clause": "Guideline v2.0 §4.2 (Problem Statement)",
+    "finding_kind": "evidence",
+    "clause_text": "State the existing condition, affected stakeholders, evidence that the problem exists, consequences, shortcomings of current approaches, and the specific gap.",
+    "document_text": "Compliance review is performed manually by advisors and examiners across repeated revision rounds. Analysis of past drafts and advisor interviews will quantify the share of routine compliance comments. Students receive late and inconsistent feedback while advisors spend mentoring time on formatting. Existing checkers are tied to foreign templates or rely on hosted LLMs that expose student drafts, leaving a gap for a locally hosted, guideline-grounded, configurable pipeline.",
+    "expected_label": "NO_VIOLATION"
+  }
+]
