@@ -1,0 +1,26 @@
+# Pinned dependencies — Project / Thesis Assistant (Sprint 1 Core Pipeline)
+# Python 3.11+ recommended (tested with Python 3.13)
+
+# Web framework & ASGI server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+
+# Document parsing (two-tier OpenXML + lxml)
+python-docx==1.2.0
+lxml==6.2.1
+defusedxml==0.7.1
+
+# Rule-set schema & validation
+PyYAML==6.0.2
+jsonschema==4.23.0
+
+# HTTP client (Ollama local runtime for benchmarks & Sprint 2 semantic stage)
+httpx==0.28.1
+
+# Testing
+pytest==8.3.4
+pytest-cov==6.0.0
