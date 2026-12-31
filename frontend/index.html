@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project / Thesis Assistant — Sprint 1</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Project / Thesis Assistant</span>
+        <span class="brand-badge">Sprint 1 • Local Only</span>
+      </div>
+      <nav aria-label="Primary navigation">
+        <button type="button" id="nav-upload" class="nav-btn active">New check</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <!-- Stepper matching SDS Figure 5.1 -->
+    <ol class="stepper" aria-label="Check progress steps">
+      <li id="step-upload" class="step active"><span class="step-num">1</span> Upload</li>
+      <li id="step-check" class="step"><span class="step-num">2</span> Check</li>
+      <li id="step-review" class="step"><span class="step-num">3</span> Review</li>
+    </ol>
+
+    <!-- View 1: Upload & Context Selection (FR-01) -->
+    <section id="view-upload" class="card" aria-labelledby="upload-heading">
+      <h1 id="upload-heading">Upload a document for compliance checking</h1>
+      <p class="subtitle">
+        Checks structure, front matter, heading numbering, captions, IEEE citations, and specific objectives
+        against the Addis Ababa University CS guideline.
+      </p>
+
+      <form id="upload-form" novalidate>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop a .docx file">
+          <input type="file" id="file-input" name="file" accept=".docx" class="visually-hidden" />
+          <p class="dropzone-title">Drag and drop your <strong>.docx</strong> file here</p>
+          <p class="dropzone-sub">or click to browse files (Word 2016+ / LibreOffice Writer, max 25 MB)</p>
+          <p id="selected-file" class="selected-file" aria-live="polite"></p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="context-level">Academic level</label>
+            <select id="context-level" name="context_level" required>
+              <option value="undergraduate" selected>Undergraduate</option>
+              <option value="postgraduate">Postgraduate (demo rule set)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="context-type">Document type</label>
+            <select id="context-type" name="context_type" required>
+              <option value="proposal">Project proposal</option>
+              <option value="fyp1_document" selected>Final Year Project I document</option>
+              <option value="final_report">Final project report</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="upload-error" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="actions">
+          <button type="submit" id="btn-submit" class="btn btn-primary">Start compliance check</button>
+        </div>
+
+        <p class="privacy-note">
+          Privacy notice: Your file is processed strictly on this local machine (<code>127.0.0.1</code>).
+          Zero document text leaves the host.
+        </p>
+      </form>
+    </section>
+
+    <!-- View 2: Job Progress -->
+    <section id="view-progress" class="card hidden" aria-labelledby="progress-heading">
+      <h1 id="progress-heading">Running compliance check…</h1>
+      <p id="progress-status" class="status-line" aria-live="polite">Status: Queued</p>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10">
+        <div id="progress-fill" class="progress-fill" style="width: 15%"></div>
+      </div>
+      <div id="progress-error" class="alert alert-error hidden" role="alert"></div>
+      <div class="actions">
+        <button type="button" id="btn-cancel" class="btn btn-secondary">Cancel job</button>
+      </div>
+    </section>
+
+    <!-- View 3: Advisory Report (FR-10, FR-17) -->
+    <section id="view-report" class="hidden" aria-labelledby="report-heading">
+      <div class="advisory-banner" role="region" aria-label="Advisory report notice">
+        <strong id="report-advisory-notice">ADVISORY REPORT - NOT A GRADE.</strong>
+        <span id="report-meta"></span>
+      </div>
+
+      <div class="card">
+        <div class="report-header">
+          <div>
+            <h1 id="report-heading">Compliance Report</h1>
+            <p id="report-doc-info" class="subtitle"></p>
+          </div>
+          <button type="button" id="btn-new-check" class="btn btn-secondary">Check another document</button>
+        </div>
+
+        <div id="summary-cards" class="summary-grid" aria-label="Findings summary by severity"></div>
+
+        <div class="filter-bar" role="group" aria-label="Filter findings">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="critical">Critical</button>
+          <button type="button" class="filter-btn" data-filter="major">Major</button>
+          <button type="button" class="filter-btn" data-filter="minor">Minor</button>
+          <button type="button" class="filter-btn" data-filter="advisory">Advisory</button>
+          <button type="button" class="filter-btn" data-filter="unchecked">Rules not checked</button>
+        </div>
+
+        <div id="findings-list" class="findings-list"></div>
+        <div id="unchecked-section" class="unchecked-section hidden">
+          <h2>Rules not checked</h2>
+          <p class="subtitle">
+            Semantic checks are deferred to Sprint 2 (local LLM + FAISS RAG) and explicitly disclosed here for transparency (FR-17).
+          </p>
+          <ul id="unchecked-list" class="unchecked-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
