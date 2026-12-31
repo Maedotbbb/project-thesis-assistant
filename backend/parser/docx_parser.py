@@ -39,7 +39,7 @@ DEFAULT_MAX_DECOMPRESSED_BYTES = 100 * 1024 * 1024
 CHAPTER_RE = re.compile(r"^\s*CHAPTER\s+(\d+|[IVX]+)\s*[:\-–.]?\s*(.*)$", re.IGNORECASE)
 NUMBERED_HEADING_RE = re.compile(r"^\s*(\d+(?:\.\d+)*)\s+(.+?)\s*$")
 CAPTION_RE = re.compile(
-    r"^\s*(Figure|Fig\.?|Table)\s+(\d+(?:\.\d+)*)\s*[:.\-–]?\s*(.*)$",
+    r"^\s*(Figure|Fig\.?|Table)\s+(\d+(?:\.\d+)*)(?:\s*[:\-–]\s*(.+)|\.(?!\d)\s+(.+)|\s*)$",
     re.IGNORECASE,
 )
 CITATION_BRACKET_RE = re.compile(r"\[(\s*\d+(?:\s*[,–\-]\s*\d+)*\s*)\]")
@@ -123,6 +123,9 @@ def _detect_heading_level(paragraph: Paragraph, text: str) -> int | None:
         return 1
     if style_name in ("title",):
         return 0
+    # Ignore TOC / list-of-tables / list-of-figures lines (dot leaders or trailing page refs).
+    if re.search(r"(\.{2,}\s*\d+\s*$|\t\s*\d+\s*$)", text):
+        return None
     if CHAPTER_RE.match(text):
         return 1
     lowered = text.lower().strip()
@@ -303,7 +306,8 @@ def parse_docx_bytes(
         if not text:
             continue
 
-        cap_m = CAPTION_RE.match(text)
+        is_toc_like = bool(re.search(r"(\.{2,}\s*\d+\s*$|\t\s*\d+\s*$)", text))
+        cap_m = CAPTION_RE.match(text) if not is_toc_like else None
         if cap_m and len(text) <= 220:
             raw_kind = cap_m.group(1).lower()
             cap_kind = "table" if raw_kind.startswith("table") else "figure"

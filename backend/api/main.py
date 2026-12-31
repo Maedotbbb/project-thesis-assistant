@@ -15,7 +15,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.api.config import Settings, get_settings
-from backend.api.db import Database, utc_now_iso
+from backend.api.db import Database
+from backend.api.pipeline import make_sprint1_handler
 from backend.api.queue import LocalJobQueue
 from backend.api.security import get_or_create_session_id, raise_not_found, require_session_id
 
@@ -27,49 +28,6 @@ SUPPORTED_CONTEXTS: set[tuple[str, str]] = {
 }
 
 ADVISORY_NOTICE = "ADVISORY REPORT - NOT A GRADE."
-SPRINT1_MODEL_LABEL = "deterministic-only (Sprint 1; local LLM deferred to Sprint 2)"
-
-
-def _default_pipeline_handler(db: Database, job_id: str, cancel_event: threading.Event) -> None:
-    """Placeholder handler replaced in Commit 4 with the parser + deterministic rule engine."""
-    now = utc_now_iso()
-    if cancel_event.is_set():
-        return
-    with db.transaction() as conn:
-        job = conn.execute(
-            "SELECT job_id, document_id, rule_set_id FROM jobs WHERE job_id = ?;",
-            (job_id,),
-        ).fetchone()
-        if job is None:
-            return
-        report_id = str(uuid.uuid4())
-        conn.execute(
-            """
-            UPDATE jobs
-            SET status = 'Completed', report_id = ?, updated_at = ?
-            WHERE job_id = ? AND status != 'Cancelled';
-            """,
-            (report_id, now, job_id),
-        )
-        conn.execute(
-            """
-            INSERT INTO reports (
-                report_id, job_id, document_id, rule_set_id, rule_set_version,
-                guideline_version, model_name_version, rules_checked_json,
-                rules_not_checked_json, summary_counts_json, generated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, '[]', '[]', '{}', ?);
-            """,
-            (
-                report_id,
-                job_id,
-                job["document_id"],
-                job["rule_set_id"],
-                "pending",
-                "2.0 (Oct. 2026)",
-                SPRINT1_MODEL_LABEL,
-                now,
-            ),
-        )
 
 
 def create_app(
@@ -84,7 +42,7 @@ def create_app(
         if pipeline_handler_factory is not None:
             pipeline_handler_factory(db, cfg)(job_id, cancel_event)
         else:
-            _default_pipeline_handler(db, job_id, cancel_event)
+            make_sprint1_handler(db, cfg)(job_id, cancel_event)
 
     job_queue = LocalJobQueue(db, _run_job)
 
